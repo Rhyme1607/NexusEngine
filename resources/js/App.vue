@@ -141,7 +141,8 @@ const handleSearch = () => {
     
     loading.value = true
     try {
-      const response = await fetch(`http://127.0.0.1:8080/api/search?q=${encodeURIComponent(searchQuery.value)}`)
+      const searchApiUrl = import.meta.env.VITE_SEARCH_API_URL || 'http://127.0.0.1:8080'
+      const response = await fetch(`${searchApiUrl}/api/search?q=${encodeURIComponent(searchQuery.value)}`)
       const data = await response.json()
       if (Array.isArray(data)) products.value = data
     } catch (error) {

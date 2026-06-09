@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 
 	_ "github.com/go-sql-driver/mysql"
 )
@@ -21,10 +22,22 @@ type Product struct {
 
 var db *sql.DB
 
+func getDSN() string {
+	if os.Getenv("MYSQLHOST") != "" {
+		return fmt.Sprintf("%s:%s@tcp(%s:%s)/%s",
+			os.Getenv("MYSQLUSER"),
+			os.Getenv("MYSQLPASSWORD"),
+			os.Getenv("MYSQLHOST"),
+			os.Getenv("MYSQLPORT"),
+			os.Getenv("MYSQLDATABASE"),
+		)
+	}
+	return "root:@tcp(127.0.0.1:3306)/viserx"
+}
+
 func main() {
 	var err error
-	// Connect to Laragon's MySQL database
-	dsn := "root:@tcp(127.0.0.1:3306)/viserx"
+	dsn := getDSN()
 	db, err = sql.Open("mysql", dsn)
 	if err != nil {
 		log.Fatal("Error connecting to database:", err)
@@ -38,8 +51,13 @@ func main() {
 
 	http.HandleFunc("/api/search", searchHandler)
 
-	fmt.Println("🚀 Golang Search Microservice running on port 8080...")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
+	fmt.Printf("🚀 Golang Search Microservice running on port %s...\n", port)
+	log.Fatal(http.ListenAndServe(":"+port, nil))
 }
 
 func searchHandler(w http.ResponseWriter, r *http.Request) {
