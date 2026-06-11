@@ -11,7 +11,7 @@ public function showProfile()
     {
         // Fetch the very first applicant from the database!
         $user = \App\Models\Applicant::first();
-        return view('viserx-demo', ['name' => $user->name, 'role' => $user->role, 'company' => $user->company]);
+        return view('nexusengine-demo', ['name' => $user->name, 'role' => $user->role, 'company' => $user->company]);
     }
 public function apiProfile()
     {

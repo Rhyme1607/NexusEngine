@@ -32,7 +32,7 @@ func getDSN() string {
 			os.Getenv("MYSQLDATABASE"),
 		)
 	}
-	return "root:@tcp(127.0.0.1:3306)/viserx"
+	return "root:@tcp(127.0.0.1:3306)/nexusengine"
 }
 
 func main() {

@@ -3,8 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 
-Route::get('/', function () {
+Route::get('/{any}', function () {
     return view('storefront');
-});
+})->where('any', '.*');
 
-Route::get('/viserx', [ProfileController::class, 'showProfile']);
+Route::get('/nexusengine', [ProfileController::class, 'showProfile']);

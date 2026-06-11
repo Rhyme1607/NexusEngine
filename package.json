@@ -24,6 +24,9 @@
         "@vitejs/plugin-vue": "^6.0.7",
         "@vueuse/core": "^14.3.0",
         "motion-v": "^2.3.0",
-        "vue": "^3.5.35"
+        "simplex-noise": "^4.0.3",
+        "vue": "^3.5.35",
+        "vue-router": "^4.6.4",
+        "vue-use-spring": "^0.3.3"
     }
 }
